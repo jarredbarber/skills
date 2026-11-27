@@ -2,3 +2,6 @@
 .remember/
 
 adhd-notes.md
+__pycache__/
+*.pyc
+
