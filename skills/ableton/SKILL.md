@@ -6,14 +6,23 @@ author: Jarred Barber
 
 # Ableton
 
-You compose blind: you see note numbers, beat positions, velocities, and preset names, never audio. The human is the ear. Work in small, auditionable moves and let their feedback steer.
+You can compose and **listen back autonomously** on macOS via `bounce.py`, or work interactively with the human as the ear. Work in small, auditionable moves and verify your mix, groove, and transitions on actual rendered audio (`read_file` on the bounced `.mp3`/`.wav`).
 
 ## Tools
 
-Two ways in, same Remote Script on `localhost:9877`:
+Three pieces, built on the AbletonMCP Remote Script (`localhost:9877`):
 
 - **MCP tools** (`mcp__AbletonMCP__*`) for one-off reads and small edits.
 - **`abl.py`** (beside this file) for anything with more than a few dozen notes, any batch of calls, or arrangement placement. It talks to the socket directly, so note lists never pass through a tool call.
+- **`bounce.py`** (beside this file, paired with `tap_capture.swift`) for autonomous audio bouncing and loudness/peak metering (`ffmpeg ebur128`):
+  - **Fast offline export** (`--mode export`, default for full-song or single-track stem bounces): drives Live 12's Export Audio/Video dialog (`⌥2` → `⌘A` → `⇧⌘R`) via macOS Accessibility. Renders a full arrangement ~8–20× faster than real-time and supports individual stems (`--track "Analog Bass"`).
+  - **Silent real-time CoreAudio tap** (`--mode tap`, default when `--start-bar`/`--bars` is given): uses macOS 14.2+ `AudioHardwareCreateProcessTap` directly on the `Live` PID with `muteBehavior = .mutedWhenTapped`. Captures any exact bar range silently with zero UI focus stealing and no virtual audio driver (auto-compiles `tap_capture.swift` into `~/.cache/ableton-skill/tap_capture`).
+
+```bash
+python3 /Users/jarred/.claude/skills/ableton/bounce.py --out /tmp/full.mp3                      # fast offline full mix
+python3 /Users/jarred/.claude/skills/ableton/bounce.py --out /tmp/bass.mp3 --track "Analog Bass" # fast offline stem
+python3 /Users/jarred/.claude/skills/ableton/bounce.py --start-bar 33 --bars 8 --out /tmp/pk.mp3 # silent bar-range tap
+```
 
 ```python
 import sys; sys.path.insert(0, "/Users/jarred/.claude/skills/ableton"); from abl import *
