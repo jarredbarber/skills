@@ -13,17 +13,20 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
 - Multi-agent music swarms where independent agents compose separate parts and render/audition in parallel.
 
 ## Core Workflow
-1. **Check environment & instruments** (first time on a machine, read `references/setup.md`). Discover what's already installed:
-   ```python
+1. **Use the canonical venv** at `~/.venvs/python-studio/bin/python` (has `pedalboard`, `dawdreamer`, `mido`, `numpy`, `scipy`). If it doesn't exist yet on this machine, follow `references/setup.md`. Discover installed instruments:
+   ```bash
+   ~/.venvs/python-studio/bin/python -c '
+   import sys, pathlib; sys.path.insert(0, str(pathlib.Path("~/.claude/skills/python-studio").expanduser()))
    from studio import discover_sfz, discover_plugins
-   print(discover_sfz())      # Local .sfz sample libraries under ~/.local/share/python-studio/sfz
+   print(discover_sfz())      # Local .sfz libraries under ~/.local/share/python-studio/sfz
    print(discover_plugins())  # Installed VST2 / VST3 / AU plugins on this machine
+   '
    ```
-2. **Start the Live Studio Dashboard** (so the user can watch renders, inspect the piano roll/mixer, and solo stems in the browser—see `references/dashboard.md`):
+2. **Start the Live Studio Dashboard** (zero-dependency stdlib—runs under system `python3` or the venv; lets the user watch renders, inspect the piano roll/mixer, and solo stems in the browser—see `references/dashboard.md`):
    ```bash
    python3 ~/.claude/skills/python-studio/dashboard.py --project /path/to/song-dir --port 8765
    ```
-3. **Compose humanized MIDI parts & render via `studio.Session`**:
+3. **Compose humanized MIDI parts & render via `studio.Session`** (run your composition script with `~/.venvs/python-studio/bin/python`):
    - Build notes with `N(pitch, start_beat, dur_beats, velocity)` + optional CC tuples `[(beat, cc, val), ...]`.
    - Render stems with `session.render_sfz_track(...)`, `session.render_vst_track(...)`, or standalone `render_sfz` / `render_vst` / `render_pedalboard_instrument`.
 4. **Mix, master, listen, and iterate**:
