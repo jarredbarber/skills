@@ -52,10 +52,11 @@ stats = session.mix_and_master(
 )
 ```
 
-## 3. What the Dashboard Displays
+## 3. What the Dashboard Displays & Interactive AI Feedback
 
-- **Header & Live Status**: Song metadata (BPM, meter, key) + live pulsing status (`RENDERING` → `MIXING` → `READY`).
-- **Master Transport & Scrubber**: Play/Pause (`Spacebar`), live `BAR · BEAT` timecode, interactive Canvas waveform with section divider lines, and clickable section locator pills.
-- **Arrangement & Piano Roll**: Color-coded per-track lanes rendering the actual MIDI notes (toggleable to processed audio waveforms) with a synced 60fps playhead.
-- **Studio Mixer & Stem Solo**: Per-track Gain (dB), Pan, Room Send %, raw peak dBFS, FX chain badges, and one-click **Solo** to audition any processed stem in sync at the current playhead timestamp.
-- **Pass History & EBU R128 Telemetry**: A/B click-to-switch between render passes (`Pass 1`, `Final`, etc.) with LUFS, LRA, and True Peak dBFS status badges + live timestamped build log.
+- **Transport Bar & Live VU Meter**: Play/Pause (`Space`), Return to Start (`0`/`Enter`), Loop toggle, live `BAR.BEAT` + timecode LCD, clickable **BPM** override, active monitor readout, and a real-time Web Audio L/R stereo level meter.
+- **Aligned Arrangement & Piano Roll**: Shared bar ruler + section jump markers directly above the Master waveform and per-track MIDI/waveform lanes with a single continuous vertical playhead.
+- **Interactive Console & Live Stem Mix**: Drag **Gain (dB)**, **Pan**, and **Room Send (%)** sliders directly on any channel strip (double-click any slider or readout to reset to baseline) and toggle **M (Mute)** or **S (Solo)**. When stems are exported (`export_stems=True`), toggle **LIVE STEM MIX** to hear your Gain/Pan/Mute edits in real time through Web Audio.
+- **Timestamped Note Pinning (`N` or Double-Click)**: Press `N` at the playhead (or double-click on the ruler, master waveform, or a specific track lane) to drop a bar/time-stamped comment pinned directly to the timeline.
+- **1-Click Copyable AI Feedback**: Open the **AI Feedback** tab (or click **COPY FEEDBACK** in the top bar) to copy a structured, diff-only summary of all mix deltas, tempo nudges, muted tracks, and timeline pins ready to paste straight back to the agent. Drafts persist per project + render in `localStorage`.
+- **Renders & EBU R128 Telemetry**: A/B switch between render passes (`Pass 1`, `Final`, or individual soundtrack cues) with integrated LUFS, LRA, True Peak dBFS, and the live Session Log.
