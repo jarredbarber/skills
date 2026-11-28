@@ -20,6 +20,11 @@ npx skills@latest add jarredbarber/skills
 - **technical-markdown** — Markdown style guide for technical documents with equations or diagrams.
 - **youtube-librarian** — retrieve, clean up, and document a YouTube video into a summary, guided analysis, and annotated transcript.
 
+### Music
+
+- **vibecomposer** — headless multi-track music production in pure Python (`compose.py` combinator DSL, SFZ/VST/AU rendering, Pedalboard mixing/mastering, and a live interactive DAW dashboard).
+- **ableton** — compose, edit, and bounce audio from Ableton Live via AbletonMCP.
+
 ### Meta
 
 - **skill-me** — turn a vague agent-skill idea into a confirmed behavioral design, then build the skill.

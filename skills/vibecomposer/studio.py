@@ -1,4 +1,4 @@
-"""python-studio: Generic headless multi-track audio engine in pure Python.
+"""vibecomposer: Generic headless multi-track audio engine in pure Python.
 
 Renders MIDI through:
   - SFZ sample libraries (via `sfizz_render`)
@@ -37,13 +37,26 @@ from pedalboard import (
 )
 from pedalboard.io import AudioFile
 
-STUDIO_HOME = Path(os.environ.get("PYTHON_STUDIO_HOME", Path.home() / ".local/share/python-studio")).expanduser()
-SFZ_ROOT = Path(os.environ.get("PYTHON_STUDIO_SFZ_DIR", STUDIO_HOME / "sfz")).expanduser()
+_DEFAULT_HOME = Path.home() / ".local/share/vibecomposer"
+if not _DEFAULT_HOME.exists() and (Path.home() / ".local/share/python-studio").exists():
+    _DEFAULT_HOME = Path.home() / ".local/share/python-studio"
+
+STUDIO_HOME = Path(
+    os.environ.get("VIBECOMPOSER_HOME")
+    or os.environ.get("PYTHON_STUDIO_HOME")
+    or _DEFAULT_HOME
+).expanduser()
+SFZ_ROOT = Path(
+    os.environ.get("VIBECOMPOSER_SFZ_DIR")
+    or os.environ.get("PYTHON_STUDIO_SFZ_DIR")
+    or (STUDIO_HOME / "sfz")
+).expanduser()
 
 
 def find_sfizz() -> str:
     """Locate the `sfizz_render` executable via env var, PATH, or standard install locations."""
     candidates = [
+        os.environ.get("VIBECOMPOSER_SFIZZ"),
         os.environ.get("PYTHON_STUDIO_SFIZZ"),
         shutil.which("sfizz_render"),
         shutil.which("sfizz-render"),
@@ -56,7 +69,7 @@ def find_sfizz() -> str:
         if c and Path(c).is_file():
             return str(c)
     raise FileNotFoundError(
-        "sfizz_render not found. See references/setup.md or set PYTHON_STUDIO_SFIZZ."
+        "sfizz_render not found. See references/setup.md or set VIBECOMPOSER_SFIZZ."
     )
 
 

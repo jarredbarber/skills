@@ -1,4 +1,4 @@
-"""Zero-dependency local HTTP server for the Python Studio Live Dashboard UI.
+"""Zero-dependency local HTTP server for the VibeComposer Live Dashboard UI.
 
 Usage:
   python3 dashboard.py --project /path/to/song-dir [--port 8765]
@@ -122,7 +122,7 @@ def make_handler(project_dir: Path):
                         pass
                 fallback = json.dumps({
                     "title": project_root.name,
-                    "subtitle": "Waiting for Python Studio session...",
+                    "subtitle": "Waiting for VibeComposer session...",
                     "project_dir": str(project_root),
                     "bpm": 120.0,
                     "time_sig": "4/4",
@@ -135,7 +135,7 @@ def make_handler(project_dir: Path):
                     "tracks": [],
                     "renders": [],
                     "active_render": None,
-                    "log": [{"time": "--:--:--", "level": "info", "message": "Dashboard ready. Run your Python Studio script to stream live progress."}],
+                    "log": [{"time": "--:--:--", "level": "info", "message": "Dashboard ready. Run your VibeComposer script to stream live progress."}],
                 }).encode("utf-8")
                 self._send_bytes(fallback, "application/json; charset=utf-8")
                 return
@@ -151,7 +151,7 @@ def make_handler(project_dir: Path):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Python Studio Live Dashboard Server")
+    parser = argparse.ArgumentParser(description="VibeComposer Live Dashboard Server")
     parser.add_argument("--project", required=True, help="Project directory containing .studio/session.json")
     parser.add_argument("--port", type=int, default=8765, help="Local port (default: 8765)")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
@@ -160,7 +160,7 @@ def main() -> None:
     project_dir = Path(args.project).expanduser().resolve()
     project_dir.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer((args.host, args.port), make_handler(project_dir))
-    print(f"Python Studio Dashboard running at http://{args.host}:{args.port} (project: {project_dir})", flush=True)
+    print(f"VibeComposer Dashboard running at http://{args.host}:{args.port} (project: {project_dir})", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

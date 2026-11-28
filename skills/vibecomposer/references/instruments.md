@@ -2,7 +2,7 @@
 
 ## 1. Open-Source `.sfz` Sample Libraries (Zero DRM, Zero GUI)
 
-Clone any repository into `~/.local/share/python-studio/sfz/` (`git clone --depth 1 <url>`). `studio.discover_sfz()` and `studio.resolve_sfz()` pick them up automatically.
+Clone any repository into `~/.local/share/vibecomposer/sfz/` (`git clone --depth 1 <url>`). `studio.discover_sfz()` and `studio.resolve_sfz()` pick them up automatically.
 
 All repositories below live under the open-source [`sfzinstruments`](https://github.com/sfzinstruments) catalog (browse full list at `https://sfzinstruments.github.io/`):
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Python Studio</title>
+<title>VibeComposer</title>
 <style>
   :root {
     --bg: #141414;
@@ -1047,7 +1047,7 @@
   <header class="topbar">
     <div class="brand">
       <span id="status-led" class="led"></span>
-      <span id="song-title" class="project-name">Python Studio</span>
+      <span id="song-title" class="project-name">VibeComposer</span>
       <span id="status-text" class="status-label">IDLE</span>
     </div>
 
@@ -2597,7 +2597,7 @@ function applyState(next) {
   const firstLoad = !state;
   state = next;
 
-  document.getElementById('song-title').textContent = state.title || 'Python Studio';
+  document.getElementById('song-title').textContent = state.title || 'VibeComposer';
   document.getElementById('song-title').title = state.subtitle || state.project_dir || '';
   document.getElementById('meta-sig').textContent = state.time_sig || '4/4';
   const keyText = state.key || '';

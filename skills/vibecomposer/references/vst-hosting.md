@@ -53,6 +53,6 @@ Then pass `state_path="presets/vital_pad.state"` to `render_pedalboard_instrumen
 
 ## 5. CPU Architecture Caveat (Apple Silicon `arm64` vs `x86_64`)
 
-- Python in `~/.venvs/python-studio` runs natively as `arm64` on Apple Silicon Macs.
+- Python in `~/.venvs/vibecomposer` runs natively as `arm64` on Apple Silicon Macs.
 - Every `.vst`, `.vst3`, or `.component` loaded into Python (`dawdreamer` or `pedalboard`) **must contain an `arm64` slice** (check with `file /path/to/Plugin.vst3/Contents/MacOS/*`).
 - Intel-only (`x86_64`) plugins will fail to load in an `arm64` Python process. (By contrast, `sfizz_render` runs as a separate subprocess, so macOS Rosetta 2 executes an `x86_64` `sfizz_render` binary transparently.)

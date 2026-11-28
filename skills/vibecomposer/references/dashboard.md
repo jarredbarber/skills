@@ -1,13 +1,13 @@
 # Live Studio Dashboard UI
 
-`python-studio` ships with a zero-dependency local web dashboard (`dashboard.py` + `dashboard.html`) so the user can watch renders happen in real time, inspect the MIDI piano roll and mixer/FX chains, solo individual processed stems, jump to section locators, and A/B compare render passes in the browser.
+`vibecomposer` ships with a zero-dependency local web dashboard (`dashboard.py` + `dashboard.html`) so the user can watch renders happen in real time, inspect the MIDI piano roll and mixer/FX chains, solo individual processed stems, jump to section locators, and A/B compare render passes in the browser.
 
 ## 1. Start the Dashboard Server (Background Daemon)
 
 Launch `dashboard.py` pointed at the song's project directory before running your composition/render script:
 
 ```bash
-python3 ~/.claude/skills/python-studio/dashboard.py --project /path/to/song-dir --port 8765
+python3 ~/.claude/skills/vibecomposer/dashboard.py --project /path/to/song-dir --port 8765
 ```
 
 - Uses only Python standard library (`ThreadingHTTPServer`, HTTP `Range` audio streaming)—zero extra installs.

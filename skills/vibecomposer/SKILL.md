@@ -1,9 +1,9 @@
 ---
-name: python-studio
+name: vibecomposer
 description: Headless multi-track music production in pure Python using SFZ sample libraries (sfizz), VST2/VST3/AU plugins (DawDreamer & Spotify Pedalboard), and FFmpeg mastering. Use when composing, arranging, mixing, or rendering music without a DAW GUI (including parallel multi-agent swarms).
 ---
 
-# Python Studio
+# VibeComposer
 
 Compose, render, mix, and master multi-track music **100% headlessly in Python**—no DAW required, 15–30× faster than real-time, deterministic, and safe for parallel agent swarms (zero shared DAW socket contention).
 
@@ -13,20 +13,20 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
 - Multi-agent music swarms where independent agents compose separate parts and render/audition in parallel.
 
 ## Core Workflow
-1. **Use the canonical venv** at `~/.venvs/python-studio/bin/python` (has `pedalboard`, `dawdreamer`, `mido`, `numpy`, `scipy`). If it doesn't exist yet on this machine, follow `references/setup.md`. Discover installed instruments:
+1. **Use the canonical venv** at `~/.venvs/vibecomposer/bin/python` (has `pedalboard`, `dawdreamer`, `mido`, `numpy`, `scipy`). If it doesn't exist yet on this machine, follow `references/setup.md`. Discover installed instruments:
    ```bash
-   ~/.venvs/python-studio/bin/python -c '
-   import sys, pathlib; sys.path.insert(0, str(pathlib.Path("~/.claude/skills/python-studio").expanduser()))
+   ~/.venvs/vibecomposer/bin/python -c '
+   import sys, pathlib; sys.path.insert(0, str(pathlib.Path("~/.claude/skills/vibecomposer").expanduser()))
    from studio import discover_sfz, discover_plugins
-   print(discover_sfz())      # Local .sfz libraries under ~/.local/share/python-studio/sfz
+   print(discover_sfz())      # Local .sfz libraries under ~/.local/share/vibecomposer/sfz
    print(discover_plugins())  # Installed VST2 / VST3 / AU plugins on this machine
    '
    ```
 2. **Start the Live Studio Dashboard** (zero-dependency stdlib—runs under system `python3` or the venv; lets the user watch renders, inspect the piano roll/mixer, and solo stems in the browser—see `references/dashboard.md`):
    ```bash
-   python3 ~/.claude/skills/python-studio/dashboard.py --project /path/to/song-dir --port 8765
+   python3 ~/.claude/skills/vibecomposer/dashboard.py --project /path/to/song-dir --port 8765
    ```
-3. **Compose parts with `compose.py` & render via `studio.Session`** (run your script with `~/.venvs/python-studio/bin/python`):
+3. **Compose parts with `compose.py` & render via `studio.Session`** (run your script with `~/.venvs/vibecomposer/bin/python`):
    - Use the pure combinator DSL in `compose.py` (`P`, `scale`, `chord`, `voice_lead`, `melody`, `hold`, `arp`, `grid`, `bassline`, `cat`, `layer` / `|`, `.strum()`, `.swing()`, `.humanize()`, `.crescendo()`, `.clamp_range()`, `sustain_pedal()`, `cc_ramp()`) — every combinator returns a `Part` (`list[dict]`) compatible with `studio.py` and `ableton/abl.py`. See `references/compose-dsl.md`.
    - Render stems with `session.render_sfz_track(...)`, `session.render_vst_track(...)`, or register custom procedural/NumPy audio with `session.add_audio_track(...)` (only use standalone `render_sfz` / `render_vst` / `render_pedalboard_instrument` when you don't need the dashboard).
 4. **Mix, master, listen, and iterate**:
@@ -37,7 +37,7 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
 ```python
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path("~/.claude/skills/python-studio").expanduser()))
+sys.path.insert(0, str(Path("~/.claude/skills/vibecomposer").expanduser()))
 
 from compose import bassline, hold, sustain_pedal, voice_lead
 from pedalboard import Compressor, HighpassFilter, HighShelfFilter, Pedalboard, Reverb
