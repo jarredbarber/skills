@@ -253,31 +253,78 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    min-width: 0;
     overflow: hidden;
     background: var(--bg);
   }
 
+  .lanes-scroll {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: auto;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+  }
+
+  .arrange-grid {
+    width: max-content;
+    min-width: 100%;
+  }
+
   .ruler-row {
-    display: grid;
-    grid-template-columns: 224px 1fr;
+    display: flex;
+    align-items: stretch;
     border-bottom: 1px solid var(--line);
     background: var(--surface);
-    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    width: max-content;
+    min-width: 100%;
   }
 
   .ruler-corner {
+    position: sticky;
+    left: 0;
+    z-index: 9;
+    width: 224px;
+    flex: 0 0 224px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 12px;
+    gap: 6px;
+    padding: 0 8px 0 10px;
     height: 30px;
+    background: var(--surface);
     border-right: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 10px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-3);
   }
+
+  .zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .zoom-controls button {
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--line-subtle);
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    padding: 2px 5px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .zoom-controls button:last-child { border-right: none; }
+  .zoom-controls button:hover { background: var(--surface-3); color: var(--text); }
 
   .seg-switch {
     display: inline-flex;
@@ -293,7 +340,7 @@
     font-size: 9.5px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 2px 7px;
+    padding: 2px 6px;
     cursor: pointer;
   }
   .seg-switch button.on {
@@ -304,8 +351,11 @@
   .ruler-track {
     position: relative;
     height: 30px;
+    width: var(--tl-w, 100%);
+    flex: 0 0 auto;
     cursor: pointer;
     overflow: hidden;
+    background: var(--surface);
   }
   .ruler-track canvas { width: 100%; height: 100%; display: block; }
 
@@ -351,16 +401,12 @@
   }
   .note-input:focus { border-color: var(--accent); }
 
-  .lanes-scroll {
-    flex: 1;
-    overflow-y: auto;
-    min-height: 0;
-  }
-
   .lane-row {
-    display: grid;
-    grid-template-columns: 224px 1fr;
+    display: flex;
+    align-items: stretch;
     border-bottom: 1px solid var(--line-subtle);
+    width: max-content;
+    min-width: 100%;
   }
   .lane-row.master-row {
     border-bottom: 1px solid var(--line);
@@ -369,13 +415,18 @@
   .lane-row.muted .lane-title { color: var(--text-3); text-decoration: line-through; }
 
   .lane-hdr {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    width: 224px;
+    flex: 0 0 224px;
     display: flex;
     align-items: stretch;
     border-right: 1px solid var(--line);
     background: var(--surface);
     min-width: 0;
   }
-  .lane-row.master-row .lane-hdr { background: #1e1e1e; }
+  .lane-row.master-row .lane-hdr { background: #1e1e1e; z-index: 5; }
 
   .lane-swatch {
     width: 3px;
@@ -458,6 +509,8 @@
   .lane-canvas-cell {
     position: relative;
     height: 62px;
+    width: var(--tl-w, 100%);
+    flex: 0 0 auto;
     cursor: pointer;
     background: #121212;
   }
@@ -517,6 +570,8 @@
     border-top: 1px solid var(--line);
     background: var(--surface);
     min-height: 0;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .pane-bar {
@@ -570,14 +625,17 @@
 
   .strips-row {
     display: flex;
+    flex-wrap: nowrap;
     flex: 1;
     min-height: 0;
+    min-width: 0;
     overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .ch-strip {
-    flex: 1 0 190px;
-    max-width: 265px;
+    flex: 0 0 218px;
+    width: 218px;
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--line);
@@ -962,10 +1020,10 @@
     color: var(--text-3);
   }
 
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #333; }
-  ::-webkit-scrollbar-thumb:hover { background: #444; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #141414; }
+  ::-webkit-scrollbar-thumb { background: #383834; }
+  ::-webkit-scrollbar-thumb:hover { background: #52524c; }
 
   @media (max-width: 1160px) {
     #meta-key-cell { display: none !important; }
@@ -978,7 +1036,7 @@
     .workspace { grid-template-columns: 1fr; }
     .main-pane { grid-template-rows: auto auto; border-right: none; border-bottom: 1px solid var(--line); }
     .sidebar { grid-template-rows: auto 280px; }
-    .ruler-row, .lane-row { grid-template-columns: 160px 1fr; }
+    .ruler-corner, .lane-hdr { width: 160px; flex: 0 0 160px; }
     .sec-label { width: 160px; }
   }
 </style>
@@ -1043,19 +1101,6 @@
     <!-- Left/Center: Arrangement + Channel Console -->
     <div class="main-pane">
       <section class="arrange">
-        <div class="ruler-row">
-          <div class="ruler-corner">
-            <span>TRACKS</span>
-            <div class="seg-switch">
-              <button id="view-midi-btn" class="on">MIDI</button>
-              <button id="view-wave-btn">WAVE</button>
-            </div>
-          </div>
-          <div class="ruler-track" id="ruler-box" title="Click to seek · Double-click to pin a note">
-            <canvas id="ruler-canvas"></canvas>
-          </div>
-        </div>
-
         <!-- Inline Note Composer -->
         <div class="note-bar" id="note-bar">
           <span class="note-pos" id="note-pos">0:00.0 · BAR 001.1</span>
@@ -1070,23 +1115,42 @@
         <div class="sections-strip" id="sections-strip"></div>
 
         <div class="lanes-scroll" id="lanes-scroll">
-          <!-- Master Lane -->
-          <div class="lane-row master-row">
-            <div class="lane-hdr">
-              <div class="lane-swatch" style="background: var(--accent);"></div>
-              <div class="lane-hdr-body">
-                <div class="lane-top">
-                  <span class="lane-title" id="master-lane-title">Master Output</span>
+          <div class="arrange-grid" id="arrange-grid">
+            <div class="ruler-row">
+              <div class="ruler-corner">
+                <div class="seg-switch">
+                  <button id="view-midi-btn" class="on">MIDI</button>
+                  <button id="view-wave-btn">WAVE</button>
                 </div>
-                <div class="lane-sub" id="master-lane-sub">Stereo Mix</div>
+                <div class="zoom-controls" title="Horizontal timeline zoom (or Ctrl/Cmd + Scroll)">
+                  <button id="zoom-out-btn" title="Zoom out (-)">&minus;</button>
+                  <button id="zoom-label" title="Toggle Fit / 1x">1&times;</button>
+                  <button id="zoom-in-btn" title="Zoom in (+)">+</button>
+                </div>
+              </div>
+              <div class="ruler-track" id="ruler-box" title="Click to seek · Double-click to pin a note · Scroll horizontally">
+                <canvas id="ruler-canvas"></canvas>
               </div>
             </div>
-            <div class="lane-canvas-cell" id="master-wave-box" title="Click to seek · Double-click to pin a note">
-              <canvas id="master-wave"></canvas>
+
+            <!-- Master Lane -->
+            <div class="lane-row master-row">
+              <div class="lane-hdr">
+                <div class="lane-swatch" style="background: var(--accent);"></div>
+                <div class="lane-hdr-body">
+                  <div class="lane-top">
+                    <span class="lane-title" id="master-lane-title">Master Output</span>
+                  </div>
+                  <div class="lane-sub" id="master-lane-sub">Stereo Mix</div>
+                </div>
+              </div>
+              <div class="lane-canvas-cell" id="master-wave-box" title="Click to seek · Double-click to pin a note">
+                <canvas id="master-wave"></canvas>
+              </div>
             </div>
+            <!-- Track Lanes -->
+            <div id="lanes"></div>
           </div>
-          <!-- Track Lanes -->
-          <div id="lanes"></div>
         </div>
       </section>
 
@@ -1174,6 +1238,106 @@ let laneMode = 'midi';
 let currentSrc = '';
 let rightTab = 'log'; // 'log' | 'fb'
 let liveStemMix = false;
+let timelineZoom = 1.0; // multiplier over natural bar-width
+let timelineFit = false; // true = force-fit entire song to viewport width
+
+const lanesScroll = document.getElementById('lanes-scroll');
+const mixerGrid = document.getElementById('mixer-grid');
+
+function timelineHeaderWidth() {
+  return window.innerWidth <= 980 ? 160 : 224;
+}
+
+let lastTlW = 0;
+
+function updateTimelineWidth(preserveCenter = false) {
+  if (!lanesScroll) return;
+  const hdrW = timelineHeaderWidth();
+  const avail = Math.max(300, lanesScroll.clientWidth - hdrW);
+  const oldW = lastTlW || avail;
+  const centerFrac = preserveCenter && oldW > 0
+    ? (lanesScroll.scrollLeft + avail * 0.5) / oldW
+    : null;
+
+  const dur = activeDuration();
+  const bpm = state?.bpm || 120;
+  const bpb = beatsPerBar(state?.time_sig);
+  const totalBars = Math.max(1, dur / ((60 / bpm) * bpb));
+  // Natural comfortable spacing (~28px per bar) so multi-minute songs scroll cleanly right away
+  const baseW = timelineFit ? avail : Math.max(avail, Math.round(totalBars * 28));
+  const targetW = timelineFit ? avail : Math.min(7200, Math.max(avail, Math.round(baseW * timelineZoom)));
+  if (targetW !== lastTlW) {
+    lastTlW = targetW;
+    lanesScroll.style.setProperty('--tl-w', targetW + 'px');
+  }
+
+  const zLbl = document.getElementById('zoom-label');
+  if (zLbl) zLbl.textContent = timelineFit ? 'FIT' : `${timelineZoom.toFixed(timelineZoom % 1 ? 1 : 0)}×`;
+
+  if (centerFrac !== null) {
+    lanesScroll.scrollLeft = Math.max(0, centerFrac * targetW - avail * 0.5);
+  }
+}
+
+function scrollTimelineToTime(sec, center = true) {
+  if (!lanesScroll) return;
+  const dur = activeDuration();
+  if (dur <= 0) return;
+  const hdrW = timelineHeaderWidth();
+  const avail = Math.max(200, lanesScroll.clientWidth - hdrW);
+  const totalW = parseFloat(lanesScroll.style.getPropertyValue('--tl-w')) || avail;
+  const x = (Math.max(0, Math.min(dur, sec)) / dur) * totalW;
+  if (center) {
+    lanesScroll.scrollLeft = Math.max(0, x - avail * 0.35);
+  } else {
+    if (x < lanesScroll.scrollLeft || x > lanesScroll.scrollLeft + avail - 30) {
+      lanesScroll.scrollLeft = Math.max(0, x - avail * 0.15);
+    }
+  }
+}
+
+document.getElementById('zoom-in-btn').onclick = () => {
+  timelineFit = false;
+  timelineZoom = Math.min(8.0, Math.round((timelineZoom * 1.4) * 10) / 10);
+  updateTimelineWidth(true);
+  drawAllCanvases();
+};
+document.getElementById('zoom-out-btn').onclick = () => {
+  timelineFit = false;
+  timelineZoom = Math.max(0.5, Math.round((timelineZoom / 1.4) * 10) / 10);
+  updateTimelineWidth(true);
+  drawAllCanvases();
+};
+document.getElementById('zoom-label').onclick = () => {
+  timelineFit = !timelineFit;
+  if (!timelineFit) timelineZoom = 1.0;
+  updateTimelineWidth(true);
+  drawAllCanvases();
+};
+
+// Ctrl/Cmd + Wheel zooms timeline horizontally; Shift+Wheel or trackpad scrolls natively
+lanesScroll.addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault();
+    timelineFit = false;
+    const factor = e.deltaY < 0 ? 1.18 : (1 / 1.18);
+    timelineZoom = Math.max(0.5, Math.min(8.0, Math.round(timelineZoom * factor * 100) / 100));
+    updateTimelineWidth(true);
+    drawAllCanvases();
+  }
+}, { passive: false });
+
+// Make vertical mouse wheel over Console strips scroll horizontally (unless scrolling inside an inserts list)
+mixerGrid.addEventListener('wheel', (e) => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.deltaY !== 0) {
+    const ins = e.target.closest('.inserts');
+    if (ins && ins.scrollHeight > ins.clientHeight) return;
+    if (mixerGrid.scrollWidth > mixerGrid.clientWidth) {
+      e.preventDefault();
+      mixerGrid.scrollLeft += e.deltaY;
+    }
+  }
+}, { passive: false });
 
 // Interactive draft state (persisted per project + render in localStorage)
 let draft = { mix: {}, bpm: null, notes: [], general: '' };
@@ -1739,6 +1903,8 @@ window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
   if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
   else if (e.key === '0' || e.key === 'Enter') { stopBtn.click(); }
+  else if (e.key === '=' || e.key === '+') { e.preventDefault(); document.getElementById('zoom-in-btn').click(); }
+  else if (e.key === '-') { e.preventDefault(); document.getElementById('zoom-out-btn').click(); }
   else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openNoteComposer(audio.currentTime || 0, soloTrackId || ''); }
   else if (e.key === 'Escape') {
     if (document.getElementById('note-bar').classList.contains('open')) closeNoteComposer();
@@ -1851,6 +2017,7 @@ function renderSections() {
       if (!audio.src) syncAudioSelection(false);
       audio.currentTime = tSec;
       if (liveStemMix) seekLiveStems(tSec);
+      scrollTimelineToTime(tSec, true);
       if (audio.paused) playTransport();
       drawAllCanvases();
     };
@@ -2109,6 +2276,7 @@ function renderFeedback() {
       if (!audio.src) syncAudioSelection(false);
       audio.currentTime = n.time_sec;
       if (liveStemMix) seekLiveStems(n.time_sec);
+      scrollTimelineToTime(n.time_sec, true);
       drawAllCanvases();
     };
     row.querySelector('.fb-pin-del').onclick = (e) => {
@@ -2389,9 +2557,14 @@ function drawTrackCanvases(progress) {
 }
 
 function drawAllCanvases() {
+  updateTimelineWidth(false);
   const dur = activeDuration();
   const cur = audio.currentTime || 0;
   const progress = Math.max(0, Math.min(1, cur / dur));
+
+  if (!audio.paused) {
+    scrollTimelineToTime(cur, false);
+  }
 
   document.getElementById('tc-cur').textContent = fmtTime(cur);
   document.getElementById('tc-dur').textContent = fmtTime(dur);
