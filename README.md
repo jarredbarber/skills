@@ -30,3 +30,4 @@ npx skills@latest add jarredbarber/skills
 ## Rules
 
 - **rules/adhd.md** — ADHD-friendly execution style for all projects.
+- **rules/readable-prose.md** — Psycholinguistically readable prose rules that counter LLM sentence compression.
