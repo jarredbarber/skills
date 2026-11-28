@@ -26,8 +26,8 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
    ```bash
    python3 ~/.claude/skills/python-studio/dashboard.py --project /path/to/song-dir --port 8765
    ```
-3. **Compose humanized MIDI parts & render via `studio.Session`** (run your composition script with `~/.venvs/python-studio/bin/python`):
-   - Build notes with `N(pitch, start_beat, dur_beats, velocity)` + optional CC tuples `[(beat, cc, val), ...]`.
+3. **Compose parts with `compose.py` & render via `studio.Session`** (run your script with `~/.venvs/python-studio/bin/python`):
+   - Use the pure combinator DSL in `compose.py` (`P`, `scale`, `chord`, `voice_lead`, `melody`, `hold`, `arp`, `grid`, `bassline`, `cat`, `layer` / `|`, `.strum()`, `.swing()`, `.humanize()`, `.crescendo()`, `.clamp_range()`, `sustain_pedal()`, `cc_ramp()`) — every combinator returns a `Part` (`list[dict]`) compatible with `studio.py` and `ableton/abl.py`. See `references/compose-dsl.md`.
    - Render stems with `session.render_sfz_track(...)`, `session.render_vst_track(...)`, or standalone `render_sfz` / `render_vst` / `render_pedalboard_instrument`.
 4. **Mix, master, listen, and iterate**:
    - Call `session.mix_and_master(tracks, out_mp3=..., label=..., room_reverb=..., master_board=...)` to export playable solo stems, master 320k MP3, EBU R128 loudness stats, and live dashboard state.
@@ -37,14 +37,19 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
 ```python
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # or path to this skill directory
+sys.path.insert(0, str(Path("~/.claude/skills/python-studio").expanduser()))
 
+from compose import bassline, hold, sustain_pedal, voice_lead
 from pedalboard import Compressor, HighpassFilter, HighShelfFilter, Pedalboard, Reverb
-from studio import N, mix_and_master, render_sfz, render_vst
+from studio import mix_and_master, render_sfz
 
-bpm, dur = 120.0, 20.0
-piano = render_sfz("grand_piano", [N(60, 0, 2, 82), N(64, 0, 2, 78), N(67, 0, 2, 86)], bpm, dur)
-bass  = render_sfz("upright_bass_pizz", [N(36, 0, 2, 88)], bpm, dur)
+bpm, dur = 112.0, 12.0
+chords = ["Dm9", "Bbmaj7", "Gm9", "A7sus4"]
+piano_notes = hold(voice_lead(chords, center="C4"), beats_each=4, vel=72).strum(0.025, vel_tilt=6).humanize(seed=1)
+bass_notes  = bassline(chords, beats_each=4, pattern="walking", vel=84).humanize(seed=2)
+
+piano = render_sfz("grand_piano", piano_notes, bpm, dur, cc_events=sustain_pedal([0, 4, 8, 12]))
+bass  = render_sfz("upright_bass_pizz", bass_notes, bpm, dur)
 
 stats = mix_and_master(
     [
@@ -59,6 +64,7 @@ print(stats)  # {'lufs': ..., 'lra': ..., 'peak_dbfs': ..., 'duration_sec': ...,
 ```
 
 ## Reference Guides (Read Only What You Need)
+- **[references/compose-dsl.md](references/compose-dsl.md)** — Pure functional music combinator library (`compose.py`): chords, scales, voice leading, `melody`, `hold`, `arp`, `grid`, `bassline`, `cat`, `|` layering, `strum`, `swing`, `humanize`, `clamp_range`, and CC automation (`sustain_pedal`, `cc_ramp`, `cc_lfo`).
 - **[references/dashboard.md](references/dashboard.md)** — Running the zero-dependency Live Studio Dashboard UI (`dashboard.py`) and instrumenting scripts with `studio.Session` for real-time piano roll, mixer, stem soloing, and pass history.
 - **[references/setup.md](references/setup.md)** — Installing the Python venv (`pedalboard`, `dawdreamer`, `mido`, `numpy`, `scipy`), `sfizz_render`, `ffmpeg`, environment variables, and running a 5-second self-test.
 - **[references/instruments.md](references/instruments.md)** — Curated free `.sfz` libraries (GitHub `sfzinstruments` catalog across jazz, orchestral, keys, bass, winds, drums), free VST3/AU synths & samplers, GM drum MIDI note map, and inspecting `.sfz` headers for pitch ranges & MIDI CCs.
