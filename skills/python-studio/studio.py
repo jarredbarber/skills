@@ -718,6 +718,30 @@ class Session:
         )
         return self._finalize_track_render(tr, audio, time.time() - t0)
 
+    def add_audio_track(
+        self,
+        track_id: str,
+        name: str,
+        audio: np.ndarray,
+        sr: int = 44100,
+        engine: str = "SYNTH",
+        instrument: str = "Procedural",
+        notes: list[dict[str, Any]] | None = None,
+        color: str | None = None,
+    ) -> np.ndarray:
+        """Register custom/procedural NumPy audio (e.g. synth pads, percussion, WAV) with the Session
+        so it appears in the dashboard and gets automatic playable stem export on `mix_and_master()`.
+        """
+        tr = self._find_or_create_track(track_id, name, engine, instrument, color=color)
+        if notes:
+            packed, pmin, pmax = self._pack_notes(notes)
+            tr["notes"] = packed
+            tr["note_count"] = len(notes)
+            tr["pitch_min"], tr["pitch_max"] = pmin, pmax
+        dur_sec = audio.shape[1] / float(sr) if audio.ndim == 2 else audio.shape[0] / float(sr)
+        self.state["duration_sec"] = max(self.state["duration_sec"], dur_sec)
+        return self._finalize_track_render(tr, _ensure_stereo_length(audio, audio.shape[-1]), 0.0)
+
     def mix_and_master(
         self,
         track_specs: list[dict[str, Any]],
@@ -727,35 +751,45 @@ class Session:
         sr: int = 44100,
         room_reverb: Reverb | None = None,
         master_board: Pedalboard | None = None,
+        save_wav: str | Path | None = None,
         export_stems: bool = True,
     ) -> dict[str, Any]:
-        """Mix & master tracked stems, export playable solo stem previews, and update session.json."""
+        """Mix & master tracked stems, export playable solo/live-mix stems (default True), and update session.json."""
         self.set_status("mixing", f"Mixing & mastering '{label}' via Pedalboard...")
         t0 = time.time()
 
-        # Prepare mixer metadata & export processed playable stems for solo auditioning in the UI
+        # Prepare mixer metadata & export processed playable stems for Solo & Live Stem Mix in the UI
         n_samples = max(t["audio"].shape[1] for t in track_specs)
         for spec in track_specs:
             tid = spec.get("id") or spec["name"].lower().replace(" ", "_")
+            matched = None
             for tr in self.state["tracks"]:
                 if tr["id"] == tid or tr["name"] == spec["name"]:
-                    tr["pan"] = round(float(spec.get("pan", 0.0)), 2)
-                    tr["gain_db"] = round(float(spec.get("gain_db", 0.0)), 1)
-                    tr["room_send"] = round(float(spec.get("room_send", 0.0)), 2)
-                    tr["fx"] = _describe_board(spec.get("board"))
-                    if export_stems:
-                        a = _ensure_stereo_length(spec["audio"], n_samples)
-                        if spec.get("board") is not None:
-                            a = spec["board"](a, sr)
-                        a = apply_pan_and_gain(a, pan=tr["pan"], gain_db=tr["gain_db"])
-                        stem_file = self.stems_dir / f"{tr['id']}.mp3"
-                        _encode_mp3(a, sr, stem_file, bitrate="160k")
-                        tr["stem_url"] = f"/audio/.studio/stems/{tr['id']}.mp3"
-                        tr["waveform"] = _compute_waveform_peaks(a, bins=240)
+                    matched = tr
                     break
+            if matched is None:
+                matched = self._find_or_create_track(
+                    tid, spec["name"], spec.get("engine", "AUDIO"), spec.get("instrument", spec["name"]),
+                    color=spec.get("color"),
+                )
+                matched["status"] = "rendered"
+            matched["pan"] = round(float(spec.get("pan", 0.0)), 2)
+            matched["gain_db"] = round(float(spec.get("gain_db", 0.0)), 1)
+            matched["room_send"] = round(float(spec.get("room_send", 0.0)), 2)
+            matched["fx"] = _describe_board(spec.get("board"))
+            if export_stems:
+                a = _ensure_stereo_length(spec["audio"], n_samples)
+                if spec.get("board") is not None:
+                    a = spec["board"](a, sr)
+                a = apply_pan_and_gain(a, pan=matched["pan"], gain_db=matched["gain_db"])
+                stem_file = self.stems_dir / f"{matched['id']}.mp3"
+                _encode_mp3(a, sr, stem_file, bitrate="160k")
+                matched["stem_url"] = f"/audio/.studio/stems/{matched['id']}.mp3"
+                matched["waveform"] = _compute_waveform_peaks(a, bins=240)
 
         stats = mix_and_master(
-            track_specs, out_mp3=out_mp3, sr=sr, room_reverb=room_reverb, master_board=master_board
+            track_specs, out_mp3=out_mp3, sr=sr, room_reverb=room_reverb,
+            master_board=master_board, save_wav=save_wav,
         )
         out_path = Path(out_mp3).expanduser().resolve()
         try:

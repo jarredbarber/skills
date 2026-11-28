@@ -1395,7 +1395,16 @@ function setTrackOverride(tr, field, val) {
     draft.mix[tr.id][field] = val;
   }
   saveDraft();
-  syncLiveStemNodes();
+  // Auto-enable live multi-stem auditioning on first Gain/Pan/Mute tweak when stems exist
+  if (!liveStemMix && allTracksHaveStems() && field !== 'room_send') {
+    const wasPlaying = !audio.paused;
+    ensureAudioCtx();
+    liveStemMix = true;
+    syncAudioSelection(true);
+    if (wasPlaying) playTransport();
+  } else {
+    syncLiveStemNodes();
+  }
   renderLanes();
   renderFeedback();
   drawAllCanvases();

@@ -28,9 +28,9 @@ Compose, render, mix, and master multi-track music **100% headlessly in Python**
    ```
 3. **Compose parts with `compose.py` & render via `studio.Session`** (run your script with `~/.venvs/python-studio/bin/python`):
    - Use the pure combinator DSL in `compose.py` (`P`, `scale`, `chord`, `voice_lead`, `melody`, `hold`, `arp`, `grid`, `bassline`, `cat`, `layer` / `|`, `.strum()`, `.swing()`, `.humanize()`, `.crescendo()`, `.clamp_range()`, `sustain_pedal()`, `cc_ramp()`) — every combinator returns a `Part` (`list[dict]`) compatible with `studio.py` and `ableton/abl.py`. See `references/compose-dsl.md`.
-   - Render stems with `session.render_sfz_track(...)`, `session.render_vst_track(...)`, or standalone `render_sfz` / `render_vst` / `render_pedalboard_instrument`.
+   - Render stems with `session.render_sfz_track(...)`, `session.render_vst_track(...)`, or register custom procedural/NumPy audio with `session.add_audio_track(...)` (only use standalone `render_sfz` / `render_vst` / `render_pedalboard_instrument` when you don't need the dashboard).
 4. **Mix, master, listen, and iterate**:
-   - Call `session.mix_and_master(tracks, out_mp3=..., label=..., room_reverb=..., master_board=...)` to export playable solo stems, master 320k MP3, EBU R128 loudness stats, and live dashboard state.
+   - **Always mix through `session.mix_and_master(..., export_stems=True)`** (`export_stems=True` is the default, and `save_wav=...` is supported for WAV+MP3 exports). The dashboard's **Solo (`S`)**, per-track **Waveforms**, and **Live Stem Mix** (real-time interactive `Gain/Pan/Mute` auditioning) require those exported stems.
    - **Always listen back to the rendered `.mp3` directly via `read_file`**—raw sample libraries frequently differ by 10–20 dB out of the box! Audit tonal balance, dynamics, and True Peak (`<= -1.0 dBFS`), then adjust gains/EQ/phrasing and re-render.
 
 ## Minimal Example
