@@ -20,6 +20,12 @@ description: "Psycholinguistically readable prose rules that counter LLM sentenc
 - Predictable Phrasing: Prefer common, plain word combinations over clever or compressed turns of phrase.
 </syntax>
 
+<rhetoric>
+- Direct Claims: Open with the claim directly. Cut throat-clearing openers ("Here is the thing:", "That raises an obvious question:") and negative-setup reframes ("Not X. Y.", "not just X, it's Y", "not X, but Y").
+- No Padded Triads: Do not pad two real items into a rhythmic rule-of-three list.
+- No Empty Intensifiers: Cut editorializing filler adjectives ("remarkable", "striking", "uniquely", "quietly", "deeply"); let concrete facts carry the weight.
+</rhetoric>
+
 <exceptions>
 - Technical Terms: Keep exact identifiers, domain jargon, and established compound terms intact; only unpack ad-hoc grammatical compression.
 </exceptions>
