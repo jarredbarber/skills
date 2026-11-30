@@ -13,17 +13,12 @@ npx skills@latest add jarredbarber/skills
 - **execute** — execute issues that triage has marked ready-for-agent; counterpart to `/triage`.
 - **briefing** — cross-project status briefing; pulls the live state of every active project from the sources each project declares.
 - **handoff** — prepare a short handoff document so another agent can pick up your work.
-
-### Documents
-
 - **get-to-the-point** — reconstruct the argument hiding inside a complex document (paper, RFC, design doc, spec, tutorial, blog post, or AI slop).
-- **technical-markdown** — Markdown style guide for technical documents with equations or diagrams.
 - **youtube-librarian** — retrieve, clean up, and document a YouTube video into a summary, guided analysis, and annotated transcript.
 
-### Music
+### Media
 
 - **vibecomposer** — headless multi-track music production in pure Python (`compose.py` combinator DSL, SFZ/VST/AU rendering, Pedalboard mixing/mastering, and a live interactive DAW dashboard).
-- **ableton** — compose, edit, and bounce audio from Ableton Live via AbletonMCP.
 
 ### Meta
 
