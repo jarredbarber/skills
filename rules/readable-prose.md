@@ -12,8 +12,8 @@ description: "Psycholinguistically readable prose rules that counter LLM sentenc
 </pacing>
 
 <syntax>
+- Use ASD-STE100
 - Short Dependencies: Keep subjects close to their verbs. Avoid mid-sentence parentheticals, em-dash interruptions, and long pre-verb lists; move modifiers to the end or split into two short sentences.
-- Keep Glue Words: Retain optional "that", "which", and standard prepositions whenever dropping them could force a re-read ("the bug that the parser missed", not "the bug the parser missed").
 - Unpack Noun Stacks: Break up 3+ stacked nouns with prepositions ("handling of dotfile backup paths", not "dotfile backup path handling").
 - Plain Verbs: Avoid ad-hoc verbed nouns ("add it to the calendar", not "calendar it"; "add a footnote", not "footnote it").
 - Literal Subjects: Do not give inanimate subjects (code, types, abstractions) animate verbs ("is_file() catches and ignores", "the check omits bytes", "causes a bug" — not "swallows", "forgot", "bites").
@@ -25,6 +25,13 @@ description: "Psycholinguistically readable prose rules that counter LLM sentenc
 - No Padded Triads: Do not pad two real items into a rhythmic rule-of-three list.
 - No Empty Intensifiers: Cut editorializing filler adjectives ("remarkable", "striking", "uniquely", "quietly", "deeply"); let concrete facts carry the weight.
 </rhetoric>
+
+<banned>
+Never emit:
+- Emdashes
+- Claudisms
+- "The [some problem/issue/drawback] is real"
+</banned>
 
 <exceptions>
 - Technical Terms: Keep exact identifiers, domain jargon, and established compound terms intact; only unpack ad-hoc grammatical compression.
