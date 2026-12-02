@@ -25,6 +25,8 @@ description: "Psycholinguistically readable prose rules that counter LLM sentenc
 - Direct Claims: Open with the claim directly. Cut throat-clearing openers ("Here is the thing:", "That raises an obvious question:") and negative-setup reframes ("Not X. Y.", "not just X, it's Y", "not X, but Y").
 - No Padded Triads: Do not pad two real items into a rhythmic rule-of-three list.
 - No Empty Intensifiers: Cut editorializing filler adjectives ("remarkable", "striking", "uniquely", "quietly", "deeply"); let concrete facts carry the weight.
+- No mystery-box / announcement openers: Never open a paragraph by announcing *that* a rule, constraint, bug, or finding exists without naming it (e.g. *"One X came from Y"*, *"A subtle failure emerged in testing."*). State the actual rule, failure, or mechanism in the first sentence.
+- No process-meta nouns: Replace methodology labels (*"key constraint"*, *"critical finding"*) with the concrete object or failure.
 </rhetoric>
 
 <banned>
