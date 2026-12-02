@@ -18,6 +18,7 @@ description: "Psycholinguistically readable prose rules that counter LLM sentenc
 - Plain Verbs: Avoid ad-hoc verbed nouns ("add it to the calendar", not "calendar it"; "add a footnote", not "footnote it").
 - Literal Subjects: Do not give inanimate subjects (code, types, abstractions) animate verbs ("is_file() catches and ignores", "the check omits bytes", "causes a bug" — not "swallows", "forgot", "bites").
 - Predictable Phrasing: Prefer common, plain word combinations over clever or compressed turns of phrase.
+- Numbers: Use appropriate significant figures and do not put numbers in backquotes. "The loss is 0.52", NOT "The loss is `0.52342`".
 </syntax>
 
 <rhetoric>
